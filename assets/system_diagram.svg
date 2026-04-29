@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" viewBox="0 0 980 460" role="img" aria-labelledby="title desc">
+  <title id="title">Game Glitch Investigator AI system diagram</title>
+  <desc id="desc">A short architecture diagram showing user input, Streamlit app, retriever, AI debugging agent, evaluator, tests, and output report.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f3a4a"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #2f3a4a; stroke-width: 2; rx: 8; }
+      .human { fill: #e7f7ef; }
+      .ai { fill: #eef2ff; }
+      .test { fill: #fff7df; }
+      .label { font: 700 18px Arial, sans-serif; fill: #142033; }
+      .small { font: 14px Arial, sans-serif; fill: #334155; }
+      .arrow { stroke: #2f3a4a; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="980" height="460" fill="#ffffff"/>
+  <text x="40" y="42" class="label">Game Glitch Investigator: AI Debugging Coach</text>
+  <text x="40" y="66" class="small">Input -> retrieve context -> agent reasoning -> report -> human and test checks</text>
+
+  <rect class="box human" x="40" y="120" width="150" height="90"/>
+  <text class="label" x="72" y="154">Human</text>
+  <text class="small" x="61" y="181">bug report,</text>
+  <text class="small" x="61" y="199">traceback, test</text>
+
+  <rect class="box" x="250" y="120" width="150" height="90"/>
+  <text class="label" x="286" y="154">Streamlit</text>
+  <text class="small" x="279" y="181">game UI and</text>
+  <text class="small" x="282" y="199">debug panel</text>
+
+  <rect class="box" x="460" y="120" width="150" height="90"/>
+  <text class="label" x="493" y="154">Retriever</text>
+  <text class="small" x="489" y="181">project facts,</text>
+  <text class="small" x="489" y="199">files, tests</text>
+
+  <rect class="box ai" x="670" y="120" width="170" height="90"/>
+  <text class="label" x="705" y="154">AI Agent</text>
+  <text class="small" x="701" y="181">classifies and</text>
+  <text class="small" x="700" y="199">plans a fix</text>
+
+  <rect class="box" x="670" y="285" width="170" height="90"/>
+  <text class="label" x="702" y="319">Output</text>
+  <text class="small" x="701" y="346">glitch report +</text>
+  <text class="small" x="706" y="364">suggested test</text>
+
+  <rect class="box test" x="250" y="285" width="150" height="90"/>
+  <text class="label" x="286" y="319">Tester</text>
+  <text class="small" x="287" y="346">pytest checks</text>
+  <text class="small" x="281" y="364">AI advice</text>
+
+  <rect class="box human" x="40" y="285" width="150" height="90"/>
+  <text class="label" x="80" y="319">Review</text>
+  <text class="small" x="65" y="346">human verifies</text>
+  <text class="small" x="73" y="364">the result</text>
+
+  <path class="arrow" d="M 190 165 L 250 165"/>
+  <path class="arrow" d="M 400 165 L 460 165"/>
+  <path class="arrow" d="M 610 165 L 670 165"/>
+  <path class="arrow" d="M 755 210 L 755 285"/>
+  <path class="arrow" d="M 670 330 L 400 330"/>
+  <path class="arrow" d="M 250 330 L 190 330"/>
+  <path class="arrow" d="M 115 285 L 115 210"/>
+
+  <text class="small" x="205" y="151">input</text>
+  <text class="small" x="415" y="151">context</text>
+  <text class="small" x="625" y="151">prompt</text>
+  <text class="small" x="769" y="251">response</text>
+  <text class="small" x="497" y="316">test suggested fix</text>
+  <text class="small" x="124" y="251">feedback loop</text>
+</svg>

@@ -1,4 +1,11 @@
 from logic_utils import check_guess, parse_guess, get_range_for_difficulty, update_score
+from ai_debugger import (
+    classify_bug,
+    confidence_for_category,
+    evaluate_report_reliability,
+    generate_local_debug_report,
+    get_ai_provider_config,
+)
 
 
 # --- check_guess: Bug 1 fix — hints were backwards ---
@@ -125,3 +132,45 @@ def test_both_wrong_directions_penalised_equally():
     assert score_high == score_low, (
         "Too High and Too Low on the same attempt should have equal penalty"
     )
+
+
+# --- AI debugging coach ---
+
+def test_ai_debugger_classifies_hint_bug():
+    category = classify_bug("The hint says go higher after my guess is too high")
+    assert category == "logic bug"
+
+
+def test_ai_debugger_local_report_has_debugging_plan():
+    report = generate_local_debug_report("pytest failed for update_score")
+    assert "Step-by-step debugging plan" in report
+    assert "tests/test_game_logic.py" in report
+
+
+def test_ai_debugger_confidence_score_is_measurable():
+    confidence = confidence_for_category("logic bug")
+    assert 0.0 <= confidence <= 1.0
+    assert confidence > confidence_for_category("unknown bug")
+
+
+def test_ai_debugger_report_reliability_check_passes_complete_report():
+    report = generate_local_debug_report("The score does not subtract points")
+    result = evaluate_report_reliability(report)
+    assert result["passed"] is True
+    assert result["score"] == 1.0
+    assert result["missing_sections"] == []
+
+
+def test_ai_debugger_report_reliability_check_fails_incomplete_report():
+    result = evaluate_report_reliability("Likely bug type: logic bug")
+    assert result["passed"] is False
+    assert result["score"] < 1.0
+    assert "Suggested test" in result["missing_sections"]
+
+
+def test_openrouter_config_is_used_when_key_exists(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    config = get_ai_provider_config()
+    assert config["provider"] == "openrouter"
+    assert config["model"] == "openai/gpt-oss-20b:free"

@@ -1,5 +1,6 @@
 import random
 import streamlit as st
+from ai_debugger import generate_ai_debug_report
 from logic_utils import get_range_for_difficulty, parse_guess, check_guess, update_score
 
 st.set_page_config(page_title="Glitchy Guesser", page_icon="🎮")
@@ -127,6 +128,20 @@ if submit:
                     f"The secret was {st.session_state.secret}. "
                     f"Score: {st.session_state.score}"
                 )
+
+st.divider()
+st.subheader("AI Glitch Report")
+st.caption("Paste a bug description, confusing behavior, traceback, or failed test.")
+
+bug_report = st.text_area(
+    "What went wrong?",
+    placeholder="Example: The hint says go higher when my guess is already above the secret number.",
+    height=120,
+)
+
+if st.button("Generate Debugging Plan"):
+    report = generate_ai_debug_report(bug_report)
+    st.markdown(report)
 
 st.divider()
 st.caption("Built by an AI that claims this code is production-ready.")
